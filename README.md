@@ -17,12 +17,12 @@ pip install -r requirements.txt
 python prepare_data.py inspect
 ```
 
-2. Collect clean (`label == 1`) sentences:
+2. Collect clean sentences (`label == 0` in Sumit Aryal's dataset = no error):
 ```powershell
 python prepare_data.py collect --target 20000
 ```
 
-3. Build `train.parquet`, `val.parquet`, `test.parquet` with spelling errors injected into `label == 0`:
+3. Build `train.parquet`, `val.parquet`, `test.parquet` (`1` = clean/true, `0` = spelling error/false):
 ```powershell
 python prepare_data.py build
 ```

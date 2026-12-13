@@ -53,10 +53,10 @@ def cmd_inspect(args: argparse.Namespace) -> None:
     print(f"Columns: {list(rows[0].keys())}")
     print(f"Using text_col={text_col!r}, label_col={label_col!r}")
     print("Label counts in sample:", dict(Counter(r[label_col] for r in rows)))
-    print("\nSample label==1 rows:")
+    print("\nSample clean (label==0 in source) rows:")
     shown = 0
     for r in rows:
-        if r[label_col] == 1:
+        if r[label_col] == 0:
             print(f"  - {normalize_text(str(r[text_col]))}")
             shown += 1
             if shown >= 5:
@@ -78,7 +78,7 @@ def cmd_collect(args: argparse.Namespace) -> None:
         if text_col is None or label_col is None:
             text_col, label_col = _detect_columns(row)
 
-        if row[label_col] != args.true_label:
+        if row[label_col] != args.source_clean_label:
             continue
 
         text = normalize_text(str(row[text_col]))
@@ -196,11 +196,11 @@ def main() -> None:
     p_ins.add_argument("--split", default="train")
     p_ins.add_argument("--limit", type=int, default=100)
 
-    p_col = sub.add_parser("collect", help="Stream and save clean label==1 sentences.")
+    p_col = sub.add_parser("collect", help="Stream and save clean (no-error) sentences.")
     p_col.add_argument("--dataset", default=DEFAULT_DATASET)
     p_col.add_argument("--split", default="train")
     p_col.add_argument("--target", type=int, default=20000)
-    p_col.add_argument("--true-label", type=int, default=1)
+    p_col.add_argument("--source-clean-label", type=int, default=0)
     p_col.add_argument("--min-word-freq", type=int, default=1)
     p_col.add_argument("--text-col", default=None)
     p_col.add_argument("--label-col", default=None)

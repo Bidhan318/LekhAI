@@ -8,3 +8,5 @@ outputs/
 *.parquet
 *.jsonl
 .env
+.md
+

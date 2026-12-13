@@ -121,6 +121,8 @@ def _consonant_swap_candidates(word: str) -> list[str]:
     for i, ch in enumerate(word):
         if ch in CONSONANT_SWAPS:
             for rep in CONSONANT_SWAPS[ch]:
+                if i == 0 and rep == "ण":
+                    continue
                 out.append(word[:i] + rep + word[i + 1 :])
     return out
 
